@@ -1,0 +1,809 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+  <title>NARMATHA  | Portfolio</title>
+  <style>
+    /* General Reset */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  scroll-behavior: smooth;
+  font-family: 'Poppins', sans-serif;
+}
+
+body {
+  /* background-color: #fff; */
+  background: linear-gradient(135deg, #f0e6ff 0%, #e0f7ff 100%);
+  color: #222;
+  line-height: 1.6;
+}
+
+/* Navbar */
+.navbar {
+  position: fixed;
+  width: 100%;
+  top: 0;
+  background: rgba(255,255,255,0.9);
+  box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+  z-index: 1000;
+}
+
+.nav-container {
+  max-width: 1100px;
+  margin: auto;
+  padding: 15px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.logo {
+  font-weight: 700;
+  font-size: 1.2rem;
+}
+
+.nav-links {
+  display: flex;
+  gap: 20px;
+  list-style: none;
+}
+
+.nav-links a {
+  text-decoration: none;
+  color: #333;
+  font-weight: 500;
+  transition: color 0.3s;
+}
+
+.nav-links a:hover {
+  color: #0077ff;
+}
+
+/* Hero Section */
+.hero {
+  padding-top: 120px;
+  text-align: center;
+  max-width: 900px;
+  margin: auto;
+  padding-bottom: 80px;
+}
+
+.profile-img {
+  width: 150px;
+  height: 150px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 3px solid #0077ff;
+  margin-bottom: 20px;
+}
+
+.hero h3 {
+  font-size: 1.2rem;
+  color: #444;
+}
+
+.hero h3 span {
+  color: #0077ff;
+}
+
+.hero h1 {
+  font-size: 1.8rem;
+  margin: 10px 0;
+  font-weight: 600;
+}
+
+.hero p {
+  max-width: 650px;
+  margin: 15px auto;
+  color: #555;
+}
+
+/* Buttons */
+.hero-buttons {
+  margin-top: 20px;
+}
+
+.btn-primary, .btn-outline {
+  padding: 10px 22px;
+  border-radius: 25px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: 0.3s ease;
+}
+
+.btn-primary {
+  background: #0077ff;
+  color: #fff;
+}
+
+.btn-primary:hover {
+  background: #005fd1;
+}
+
+.btn-outline {
+  border: 2px solid #0077ff;
+  color: #0077ff;
+  margin-left: 10px;
+}
+
+.btn-outline:hover {
+  background: #0077ff;
+  color: #fff;
+}
+
+/* Social Icons */
+.social-icons {
+  margin-top: 30px;
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+}
+
+.social-icons img {
+  width: 28px;
+  height: 28px;
+  transition: transform 0.3s;
+}
+
+.social-icons img:hover {
+  transform: scale(1.2);
+}
+/* About & Skills Section */
+.about {
+  /* background: linear-gradient(135deg, #e0f7ff 0%, #f0e6ff 100%); */
+  padding: 100px 20px;
+  text-align: center;
+  animation: fadeIn 1.5s ease-in;
+}
+
+.about h2 {
+  font-size: 2rem;
+  margin-bottom: 20px;
+  color: #333;
+}
+
+.about-text {
+  max-width: 750px;
+  margin: 0 auto 60px;
+  color: #555;
+  font-size: 1rem;
+  line-height: 1.7;
+}
+
+/* Skills Section */
+.skills h3 {
+  margin-bottom: 30px;
+  font-size: 1.5rem;
+  color: #333;
+}
+
+.skills-grid {
+display: flex;
+justify-content: center;
+align-items: center;
+gap: 50px;
+}
+
+
+.skill-card img {
+  width: 150px;
+  height: 150px;
+  transition: transform 0.3s ease;
+  border: 3px solid #0077ff;
+}
+
+
+/* Experience Section */
+.experience {
+  /* background: linear-gradient(135deg, #f0e6ff 0%, #e0f7ff 100%); */
+  padding: 100px 20px;
+  text-align: center;
+  animation: fadeUp 1.5s ease;
+}
+
+.experience h2 {
+  font-size: 2rem;
+  color: #333;
+  margin-bottom: 40px;
+}
+
+.timeline {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 40px;
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.exp-card {
+  background: #fff;
+  border-left: 5px solid #6a5acd;
+  border-radius: 10px;
+  padding: 25px;
+  width: 100%;
+  box-shadow: 0 6px 15px rgba(0, 0, 0, 0.1);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  animation: slideIn 1.2s ease;
+}
+
+.exp-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+  
+}
+
+.exp-card h3 {
+  color: #222;
+  font-size: 1.3rem;
+  margin-bottom: 8px;
+}
+
+.exp-card h4 {
+  color: #555;
+  font-weight: 500;
+  margin-bottom: 6px;
+}
+
+.date {
+  color: #6a5acd;
+  font-weight: bold;
+  font-size: 0.9rem;
+}
+
+.exp-card p {
+  color: #444;
+  line-height: 1.6;
+  margin-top: 10px;
+}
+
+/* Animations */
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(40px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateX(-30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+/* Projects Section */
+.projects {
+
+  padding: 100px 20px;
+  text-align: center;
+}
+
+.projects h2 {
+  font-size: 2rem;
+  color: #333;
+  margin-bottom: 40px;
+}
+
+.project-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 30px;
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+.project-card {
+  background: #fff;
+  border-radius: 15px;
+  overflow: hidden;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.project-card:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);
+}
+
+.project-card img {
+  width: 100%;
+  height: 180px;
+  object-fit: cover;
+  transition: transform 0.3s ease;
+}
+
+.project-card:hover img {
+  transform: scale(1.05);
+}
+
+.project-info {
+  padding: 20px;
+}
+
+.project-info h3 {
+  font-size: 1.2rem;
+  color: #222;
+  margin-bottom: 10px;
+}
+
+.project-info p {
+  font-size: 0.95rem;
+  color: #555;
+  line-height: 1.6;
+  margin-bottom: 15px;
+}
+
+.project-info .btn {
+  display: inline-block;
+  background: linear-gradient(90deg, #6a5acd, #00b4ff);
+  color: white;
+  padding: 8px 20px;
+  border-radius: 8px;
+  text-decoration: none;
+  transition: background 0.3s ease;
+
+}
+.project-info .btn1{
+    display: inline-block;
+  background: linear-gradient(90deg, #6a5acd, #00b4ff);
+  color: white;
+  padding: 8px 20px;
+  border-radius: 8px;
+  text-decoration: none;
+  transition: background 0.3s ease;
+  margin-top: 30px;
+}
+.project-info .btn2{
+    display: inline-block;
+  background: linear-gradient(90deg, #6a5acd, #00b4ff);
+  color: white;
+  padding: 8px 20px;
+  border-radius: 8px;
+  text-decoration: none;
+  transition: background 0.3s ease;
+  margin-top: 30px;
+}
+
+.project-info .btn:hover {
+  background: linear-gradient(90deg,orange, #6a5acd);
+}
+.project-info .btn1:hover {
+  background: linear-gradient(90deg, orange, #6a5acd);
+}
+.project-info .btn2:hover {
+  background: linear-gradient(90deg, orange, #6a5acd);
+}
+
+/* Testimonials Section */
+.testimonials {
+  
+  padding: 100px 20px;
+  text-align: center;
+  animation: fadeIn 1.5s ease-in;
+}
+
+.testimonials h2 {
+  font-size: 2rem;
+  color: #333;
+}
+
+.testimonials .subtext {
+  font-size: 1rem;
+  color: #666;
+  margin-bottom: 40px;
+}
+
+.testimonial-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 30px;
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+.testimonial-card {
+  background: #fff;
+  border-radius: 15px;
+  padding: 30px 20px;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  animation: slideUp 1.2s ease;
+}
+
+.testimonial-card:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+}
+
+.testimonial-card img {
+  width: 70px;
+  height: 70px;
+  border-radius: 50%;
+  object-fit: cover;
+  margin-bottom: 15px;
+  border: 3px solid #6a5acd;
+}
+
+.testimonial-card p {
+  color: #555;
+  font-style: italic;
+  line-height: 1.6;
+  margin-bottom: 15px;
+}
+
+.testimonial-card h4 {
+  font-weight: 600;
+  color: #222;
+}
+
+.testimonial-card span {
+  font-size: 0.9rem;
+  color: #777;
+}
+
+/* Animations */
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(40px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+/* Contact Section */
+.contact {
+  background: linear-gradient(135deg, #e0f7ff 0%, #f0e6ff 100%);
+  padding: 100px 20px;
+  text-align: center;
+}
+
+.contact h2 {
+  font-size: 2rem;
+  color: #333;
+}
+
+.contact .subtext {
+  font-size: 1rem;
+  color: #555;
+  margin-bottom: 40px;
+}
+
+.contact-content {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 50px;
+  align-items: flex-start;
+  animation: fadeIn 1.5s ease-in;
+}
+
+/* Form Styling */
+.contact-form {
+  flex: 1;
+  min-width: 300px;
+  max-width: 400px;
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.contact-form input,
+.contact-form textarea {
+  padding: 12px;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  outline: none;
+  transition: border-color 0.3s ease;
+}
+
+.contact-form input:focus,
+.contact-form textarea:focus {
+  border-color: #6a5acd;
+}
+
+.contact-form button {
+  background: linear-gradient(90deg, #6a5acd, #00b4ff);
+  color: white;
+  border: none;
+  padding: 12px;
+  border-radius: 8px;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: background 0.3s ease;
+}
+
+.contact-form button:hover {
+  background: linear-gradient(90deg,orange, #6a5acd);
+}
+
+/* Contact Info */
+.contact-info {
+  flex: 1;
+  min-width: 250px;
+  text-align: left;
+}
+
+.info-item {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 20px;
+  color: #333;
+}
+
+.info-item i {
+  font-size: 1.3rem;
+  color: #6a5acd;
+}
+
+/* Footer */
+footer {
+  background: #6a5acd;
+  color: white;
+  text-align: center;
+  padding: 20px;
+  margin-top: 60px;
+}
+
+footer p {
+  margin-bottom: 10px;
+  font-size: 0.95rem;
+}
+
+.social-icons a {
+  color: white;
+  margin: 0 8px;
+  font-size: 1.2rem;
+  transition: color 0.3s ease;
+}
+
+/* icons */
+
+
+.bx-tada{
+background-color: black;
+font-size: 150%;
+}
+/* Animations */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+  </style>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <header class="navbar">
+    <div class="container nav-container">
+      <div class="logo">welcome to my portfolio</div>
+      <nav>
+        <ul class="nav-links">
+          <li><a href="#home">Home</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#projects">Projects</a></li>
+          <li><a href="#testimonials">Testimonials</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero" id="home">
+    <div class="hero-container">
+      <img src="./image/git portfolio.jpg" alt="Profile" class="profile-img" />
+      <h3>👋 Hi, I’m <span>NARMATHA THANGAVEL</span></h3>
+      <h1>AI Full-Stack Developer</h1>
+      <p>
+        I craft clean, scalable, and efficient frontend experiences using
+        <strong>HTML</strong>, <strong>CSS</strong>,<strong>JAVA SCRIPT</strong> and modern web tools.
+        My passion lies in solving real-world problems through thoughtful design
+        and development.
+      </p>
+
+      <div class="hero-buttons">
+        <a href="#projects" class="btn-primary">View Projects</a>
+        <a href="#contact" class="btn-outline">Contact Me</a>
+      </div>
+
+      <div class="social-icons">
+        <a href="#"><img src="https://cdn-icons-png.flaticon.com/512/25/25231.png" alt="GitHub"></a>
+        <a href="#"><img src="https://cdn-icons-png.flaticon.com/512/174/174857.png" alt="LinkedIn"></a>
+        <a href="#"><img src="https://cdn-icons-png.flaticon.com/512/733/733579.png" alt="Twitter"></a>
+      </div>
+    </div>
+  </section>
+   
+<!-- About & Skills Section -->
+<section class="about" id="about">
+  <div class="container">
+    <h2>About Me</h2>
+    <p class="about-text">
+      I’m a passionate Frontend Developer with a strong background in Full-Stack development.
+      My expertise lies in crafting interactive, responsive, and performance-optimized web applications.
+      I enjoy solving real-world challenges with clean and scalable code.
+    </p>
+
+    <div class="skills">
+      <h3>My Skills</h3>
+      <div class="skills-grid">
+        <div class="skill-card">
+          <img src="./image/html image.webp" alt="HTML" />
+          <!-- <p>HTML</p> -->
+        </div>
+        <div class="skill-card">
+          <img src="./image/css image.webp" alt="CSS" />
+          <!-- <p>CSS</p> -->
+        </div>
+        <div class="skill-card">
+          <img src="./image/js image.webp" alt="JavaScript" />
+          <!-- <p>JavaScript</p> -->
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Experience Section -->
+<section class="experience" id="experience">
+  <div class="container">
+    <h2>My Experience</h2>
+
+    <div class="timeline">
+
+      <div class="exp-card">
+        <h3>Frontend Developer</h3>
+        <h4>Creative Studio, Pune</h4>
+        <span class="date">2023 - Present</span>
+        <p>
+          Developed responsive and interactive web applications using React and JavaScript.
+          Worked closely with backend developers to optimize performance and UI experience.
+        </p>
+      </div>
+
+      <div class="exp-card">
+        <h3>Full Stack Developer</h3>
+        <h4>TechWave Solutions, Bengaluru</h4>
+        <span class="date">2021 - 2023</span>
+        <p>
+          Built scalable MERN stack applications integrating MongoDB, Express, React, and Node.js.
+          Improved system efficiency by 30% through optimized APIs.
+        </p>
+      </div>
+
+      <div class="exp-card">
+        <h3>Intern Web Developer</h3>
+        <h4>SoftCore Infotech, Mumbai</h4>
+        <span class="date">2020 - 2021</span>
+        <p>
+          Assisted in developing modern landing pages and admin dashboards.
+          Learned UI/UX design best practices and version control using GitHub.
+        </p>
+      </div>
+
+    </div>
+  </div>
+</section>
+<!-- Projects Section -->
+
+<section class="projects" id="projects">
+  <div class="container">
+    <h2>My Projects</h2>
+
+    <div class="project-grid">
+
+      <div class="project-card">
+        <img src="./image/project 1 portfolio.png" alt="Project 1">
+        <div class="project-info">
+          <h3>Inventory Management System</h3>
+          <p>A responsive web app built using React and MongoDB for tracking stock and orders efficiently.</p>
+          <a href="#" class="btn">View Project</a>
+        </div>
+      </div>
+
+      <div class="project-card">
+        <img src="./image/task app.webp" alt="Project 2">
+        <div class="project-info">
+          <h3>Task Manager App</h3>
+          <p>Task management application with drag-and-drop functionality and user authentication.</p>
+          <a href="#" class="btn1">View Project</a>
+        </div>
+      </div>
+
+      <div class="project-card">
+        <img src="./image/social media.webp" alt="Project 3">
+        <div class="project-info">
+          <h3>Social Media Dashboard</h3>
+          <p>Dashboard showing analytics, engagement, and content scheduling for social media accounts.</p>
+          <a href="#" class="btn2">View Project</a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+<!-- Testimonials Section -->
+<section class="testimonials" id="testimonials">
+  <div class="container">
+    <h2>Testimonials</h2>
+    <p class="subtext">What people say about me</p>
+
+    <div class="testimonial-grid">
+
+      <div class="testimonial-card">
+        <img src="./image/feed1.jpg" alt="Client 1">
+        <p>"Narmatha’s attention to detail and creativity is outstanding. She delivered a flawless website that perfectly matches our brand."</p>
+        <h4>Priya Sharma</h4>
+        <span>Project Manager, WebWorks</span>
+      </div>
+
+      <div class="testimonial-card">
+        <img src="./image/feed2.jpg" alt="Client 2">
+        <p>"Professional, reliable, and truly skilled in frontend development. Our app looks stunning thanks to her design sense."</p>
+        <h4>Rahul Verma</h4>
+        <span>CTO, CodeLabs</span>
+      </div>
+
+      <div class="testimonial-card">
+        <img src="./image/feed3.jpg" alt="Client 3">
+        <p>"A pleasure to work with! Excellent communication and top-notch coding skills — highly recommend for any web project."</p>
+        <h4>Ananya Desai</h4>
+        <span>UI/UX Designer, PixelCraft</span>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- Contact Section -->
+<section class="contact" id="contact">
+  <div class="container">
+    <h2>Contact Me</h2>
+    <p class="subtext">Please contact me directly at kaniskasridhar54@gmail.com or through this form. 👋</p>
+
+    <div class="contact-content">
+      <!-- Contact Form -->
+      <form class="contact-form">
+        <input type="text" placeholder="Your Name" required>
+        <input type="email" placeholder="Your Email" required>
+        <textarea placeholder="Your Message" rows="5" required></textarea>
+        <button type="submit">Submit</button>
+      </form>
+      </div>
+      </div>
+      
+</section>
+<footer>
+    <div class="social-icons">
+    <a href="#"><i class='bx bxl-github bx-tada' ></i></a>
+    <a href="#"><i class='bx bxl-linkedin-square bx-tada' ></i></a>
+    <a href="#"><i class='bx bxl-twitter bx-tada' ></i></a>
+  </div>
+  <p>© 2025 Narmatha | All Rights Reserved</p>
+</footer>
+
+
+</body>
+</html>
